@@ -28,11 +28,11 @@ Copy this code into your Arduino IDE and **fill in the blanks (`___`)** to manua
 // 01: Raw PWM Servo Control
 
 // Define the pin connected to the servo's signal wire
-int servoPin = ___; 
+int servoPin = 9; 
 
 void setup() {
   // Set the servo pin to send power OUT
-  pinMode(servoPin, ________);
+  pinMode(servoPin, OUTPUT);
 }
 
 void loop() {
@@ -43,7 +43,7 @@ void loop() {
     digitalWrite(servoPin, HIGH); // Start the pulse
     
     // A 1500 microsecond pulse means "Go to 90 degrees"
-    delayMicroseconds(____); 
+    delayMicroseconds(1500); 
     
     digitalWrite(servoPin, LOW); // End the pulse
     
@@ -53,12 +53,12 @@ void loop() {
 
   // --- MOVE TO 0 DEGREES ---
   for(int i = 0; i < 50; i++) {
-    digitalWrite(_______, HIGH);
+    digitalWrite(servoPin, HIGH);
     
     // A 1000 microsecond pulse means "Go to 0 degrees"
-    delayMicroseconds(____);
+    delayMicroseconds(1000);
     
     digitalWrite(servoPin, LOW);
-    delay(____); // Wait 20 milliseconds
+    delay(20); // Wait 20 milliseconds
   }
 }
