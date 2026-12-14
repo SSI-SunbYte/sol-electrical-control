@@ -8,7 +8,7 @@ We are going to use the **Serial Monitor** to watch our Arduino translate the ra
 
 We need to add a few lines to our existing code to open up a communication line with the laptop and print our variables.
 
-Update your code with the new Serial commands, and **fill in the blanks (`___`)**:
+**Update your code with the new Serial commands, click upload and press Ctrl+shift+M**:
 
 ```cpp
 // 03: Serial Monitor & Finishing Up
@@ -20,13 +20,13 @@ void setup() {
   pinMode(servoPin, OUTPUT);
   
   // Start the serial connection at 9600 baud
-  Serial.begin(____); 
+  Serial.begin(9600); 
 }
 
 void loop() {
   // Read the dial and calculate the pulse
   int potValue = analogRead(potPin);
-  int pulseWidth = map(potValue, 0, 1023, 1000, 2000);
+  int pulseWidth = map(potValue, 0, 1023, 500, 2500);
 
   // Send the pulse to the servo
   digitalWrite(servoPin, HIGH);
@@ -37,9 +37,9 @@ void loop() {
   // --- PRINT DATA TO THE COMPUTER ---
   Serial.print("Dial Reading: ");
   // Print the raw 0-1023 value
-  Serial.print(________); 
+  Serial.print(potValue); 
   
   Serial.print("  |  Pulse Width (us): ");
-  // Print the calculated 1000-2000 value
-  Serial.println(________); 
+  // Print the calculated 500-2500 value
+  Serial.println(pulseWidth); 
 }
