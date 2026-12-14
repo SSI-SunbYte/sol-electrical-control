@@ -1,4 +1,4 @@
-# 01 Building the Circuit - Servo and Turning (90 to 0 Degrees)
+# 01 Building the Circuit - Servo and Turning (0 to 180 Degrees)
 
 For the SunbYte mission to generate enough power, its solar arrays must constantly physically rotate to face the sun. We are going to simulate this mechanical movement using a **Servo Motor**. 
 
@@ -6,29 +6,26 @@ A servo is a special motor that doesn't just spin continuously; it receives a si
 
 ## Building the Circuit
 
-1. **Power the Breadboard:** First, ensure your Arduino's `5V` pin is connected to the breadboard's red `+` rail, and the `GND` pin is connected to the black `-` rail.
-2. **Wire the Servo Power:** Your servo has three wires. Connect the **Red** wire to the `+` 5V rail on your breadboard.
-3. **Wire the Servo Ground:** Connect the **Brown** (or Black) wire to the `-` GND rail.
-4. **Wire the Signal:** Connect the **Orange** (or Yellow/Green) signal wire to Arduino **Digital Pin 8**.
-
-*(Make sure your signal wire is on the same breadboard row as the servo's connector pin!)*
-![Activity A Task 2 Circuit](ACTIVITY-2-TASK-2.png)
+1. Connect a wire from the digital Pin 2, to the **orange coloured wire** in your servo.![STEP 1](STP1.jpeg)
+2. Connect a wire from +5V pin to the top of the +sign rail right next to J1 and a wire from GND to the -sign rail in the same row as J1.![STEP 2](STP2.jpeg)
+3. Connect a wire from the hole on the +sign rail, next to J13 to the red coloured wire in your servo.![step 3](STP3.jpeg)
+4. Connect a wire from the hole on the -sign rail, next to J13 to the brown coloured wire in your servo.![STEP 4](STP4.jpeg)
 
 ## Writing Raw PWM Code
 
 Usually, people use a pre-built "Servo library" to move these motors. But to really understand how spacecraft hardware communicates, we are going to write the raw **Pulse Width Modulation (PWM)** signals ourselves!
 
 Servos expect a pulse of electricity every 20 milliseconds (ms). The *length* of that pulse tells it where to go:
-* A pulse of **1500 microseconds** (1.5ms) tells it to go to the middle (90 degrees).
-* A pulse of **1000 microseconds** (1.0ms) tells it to go to 0 degrees.
+* A pulse of **2500 microseconds** (2.5ms) tells it to go to the far end (180 degrees).
+* A pulse of **500 microseconds** (0.5ms) tells it to go to 0 degrees.
 
-Copy this code into your Arduino IDE and **fill in the blanks (`___`)** to manually generate these pulses:
+**Copy this code into your Arduino IDE and click on upload to manually generate these pulses:**
 
 ```cpp
 // 01: Raw PWM Servo Control
 
 // Define the pin connected to the servo's signal wire
-int servoPin = 9; 
+int servoPin = 2; 
 
 void setup() {
   // Set the servo pin to send power OUT
@@ -42,8 +39,8 @@ void loop() {
   for(int i = 0; i < 50; i++) { 
     digitalWrite(servoPin, HIGH); // Start the pulse
     
-    // A 1500 microsecond pulse means "Go to 90 degrees"
-    delayMicroseconds(1500); 
+    // A 2500 microsecond pulse means "Go to 180 degrees"
+    delayMicroseconds(2500); 
     
     digitalWrite(servoPin, LOW); // End the pulse
     
@@ -56,7 +53,7 @@ void loop() {
     digitalWrite(servoPin, HIGH);
     
     // A 1000 microsecond pulse means "Go to 0 degrees"
-    delayMicroseconds(1000);
+    delayMicroseconds(500);
     
     digitalWrite(servoPin, LOW);
     delay(20); // Wait 20 milliseconds
