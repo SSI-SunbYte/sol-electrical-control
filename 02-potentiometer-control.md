@@ -13,8 +13,6 @@ Leave your servo wired exactly as it is (powered by the rails, signal to Pin 2).
 3. Connect a wire from the hole of +sign rail, next to J22, to I22.![step 3](STP03.jpeg)
 4. Connect a wire from Analog pin 5,A5, to A21 on bradboard.![STEP 4](STP04.jpeg)
 
-*(Refer to your `ACTIVITY-2-TASK-3.png` diagram to ensure your wiring is perfectly aligned!)*
-![Activity A Task 2 Circuit](ACTIVITY-2-TASK-3.png)
 ## Writing the Control Code
 
 We need to read the dial (which gives us a number from 0 to 1023) and convert it into a pulse width for our servo (ranging from 500 microseconds for 0 degrees, up to 2500 microseconds for 180 degrees). 
