@@ -6,20 +6,19 @@ A servo is a special motor that doesn't just spin continuously; it receives a si
 
 ## Building the Circuit
 1. First use the jumper cables to connect the Arduino's 5V and GND to the 5V and GND rails on the breadboard.
-![alt text](image.png)
+<img src="image.png" alt="alt text" width="60%" />
 
 2. Next we add the servo. Make sure the brown wire of the servo gets connected to ground, the red wire to 5Vs and the yellow control wire to the pin 2 on the Arduino.
-![alt text](image-1.png)
-3. Just like a thermistor a potentiometer is a potential divider. This means that 2 of its legs get connected to 5V and GND respectivly while the 3rd leg gets connected to pin A5 on the Arduino.
-![alt text](image-2.png)
+<img src="image-1.png" alt="alt text" width="60%" />
+
 
 ## Writing Raw PWM Code
 
 Usually, people use a pre-built "Servo library" to move these motors. But to really understand how spacecraft hardware communicates, we are going to write the raw **Pulse Width Modulation (PWM)** signals ourselves!
 
 Servos expect a pulse of electricity every 20 milliseconds (ms). The *length* of that pulse tells it where to go:
-* A pulse of **2500 microseconds** (2.5ms) tells it to go to the far end (180 degrees).
-* A pulse of **500 microseconds** (0.5ms) tells it to go to 0 degrees.
+- A pulse of **2500 microseconds** (2.5ms) tells it to go to the far end (180 degrees).
+- A pulse of **500 microseconds** (0.5ms) tells it to go to 0 degrees.
 
 ** Copy the following code into your Arduino IDE then once again press the arrow to upload it to you Arduino. **
 
@@ -58,7 +57,7 @@ void loop() {
     delayMicroseconds(500);
     
     digitalWrite(servoPin, LOW);
-    delay(20); // Wait 20 milliseconds
+    delay(20); // Wait for the rest of the 20 milliseconds
   }
 }
 ```
