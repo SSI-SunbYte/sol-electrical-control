@@ -8,7 +8,7 @@ Please read everything carefully. If you need any help, let us know :D
 
 | Exercises: |
 | :--- |
-| [1 Controlling a Servo)](01-servo-control.md) |
-| [2 Controlling with Potentiometer](02-potentiometer-control.md) |
-| [03 Using Serial Monitor & Finishing Up](03-serial-monitor.md) |
-| [04 Challenges - For Nerds (Integrating the Thermistor)](04-challenges.md) |
+| [1: Controlling a Servo](01-servo-control.md) |
+| [2: Controlling with Potentiometer](02-potentiometer-control.md) |
+| [3: Using Serial Monitor](03-serial-monitor.md) |
+| [4: Challenges (Integrating the Thermistor)](04-challenges.md) |

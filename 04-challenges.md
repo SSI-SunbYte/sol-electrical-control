@@ -1,6 +1,6 @@
 # 04 Challenges - Putting it all together!
 
-In a real spacecraft like SunbYte, subsystems don't operate in isolation. The thermal management system and the solar array positioning system have to communicate. 
+In a real spacecraft like SunbYte, subsystems don't operate in isolation. The thermal management system and the telescope positioning system have to communicate. 
 
 If you have finished Activity 2 early, your final challenge is to combine everything you have built today into one ultimate, integrated system. You will need to wire both the **Thermistor circuit** from Activity 1 and the **Servo/Potentiometer circuit** from Activity 2 onto the same breadboard.
 
@@ -8,7 +8,8 @@ You will have to write the code for this from scratch! Here are your goals, brok
 
 ## Challenge 1: The Sweeping Array
 Right now, your servo jumps to whatever position the dial dictates. 
-**The Goal:** Write a program that makes the servo automatically "sweep" (oscillate) back and forth from 0 degrees to 180 degrees, over and over again, simulating a radar or a solar array searching for the sun.
+**The Goal:** Write a program that makes the servo automatically "sweep" (oscillate) back and forth from 0 degrees to 180 degrees, over and over again, simulating Sunbyte searching for the sun.
+
 *Hint:* You will need to use variables to keep track of the current pulse width, and slowly increase or decrease it inside your `loop()`.
 
 ## Challenge 2: Speed Control
