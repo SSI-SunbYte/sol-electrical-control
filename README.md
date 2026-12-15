@@ -1,4 +1,4 @@
-# SOL Workshop - Activity 2: Solar Control and Tracking 
+#  Activity 2: Solar Control and Tracking 
 
 In the first activity, we managed the thermal system. In this activity, we will build a simulated version of SunbYte's solar control and tracking system. You will learn how to wire a servo motor, read data from an analog dial (potentiometer), and use this to write code to move a potentiometer.
 
