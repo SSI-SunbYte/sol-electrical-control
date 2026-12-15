@@ -1,6 +1,6 @@
 # 3: Using Serial Monitor & Finishing Up
 
-It is great to see the motor moving, but as engineers, we often need to see the actual math happening behind the scenes to make sure our system is working perfectly. 
+It is great to see the motor moving, but as engineers, we often need to see the actual maths happening behind the scenes to make sure our system is working perfectly. 
 
 We are going to use the **Serial Monitor** to watch our Arduino translate the raw dial readings into the exact microsecond pulses being sent to the servo in real-time.
 
@@ -49,4 +49,4 @@ Once again press the arrow to **upload** it to you Arduino. Clicking on this sym
 
 ![alt text](image-3.png)
 
-You should now see a live feed of timings from the potentiometer. Can you  make it output the servos angle instead?
+You should now see a live feed of timings from the potentiometer. Can you make it output the servos angle instead?
