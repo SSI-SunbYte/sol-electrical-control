@@ -1,15 +1,17 @@
-# 01 Building the Circuit - Servo and Turning (0 to 180 Degrees)
+# 1 Controlling a Servo
 
-For the SunbYte mission to generate enough power, its solar arrays must constantly physically rotate to face the sun. We are going to simulate this mechanical movement using a **Servo Motor**. 
+For the SunbYte mission we need to use servo motors to make sure our telescope pionts at the sun.
 
 A servo is a special motor that doesn't just spin continuously; it receives a signal telling it exactly what angle to point at (usually between 0 and 180 degrees) and holds that position.
 
 ## Building the Circuit
+1. First use the jumper cables to connect the Arduino's 5V and GND to the 5V and GND rails on the breadboard.
+![alt text](image.png)
 
-1. Connect a wire from the digital Pin 2, to the **orange coloured wire** in your servo.![STEP 1](STP1.jpeg)
-2. Connect a wire from +5V pin to the top of the +sign rail right next to J1 and a wire from GND to the -sign rail in the same row as J1.![STEP 2](STP2.jpeg)
-3. Connect a wire from the hole on the +sign rail, next to J13 to the red coloured wire in your servo.![step 3](STP3.jpeg)
-4. Connect a wire from the hole on the -sign rail, next to J13 to the brown coloured wire in your servo.![STEP 4](STP4.jpeg)
+2. Next we add the servo. Make sure the brown wire of the servo gets connected to ground, the red wire to 5Vs and the yellow control wire to the pin 2 on the Arduino.
+![alt text](image-1.png)
+3. Just like a thermistor a potentiometer is a potential divider. This means that 2 of its legs get connected to 5V and GND respectivly while the 3rd leg gets connected to pin A5 on the Arduino.
+![alt text](image-2.png)
 
 ## Writing Raw PWM Code
 
@@ -19,7 +21,7 @@ Servos expect a pulse of electricity every 20 milliseconds (ms). The *length* of
 * A pulse of **2500 microseconds** (2.5ms) tells it to go to the far end (180 degrees).
 * A pulse of **500 microseconds** (0.5ms) tells it to go to 0 degrees.
 
-**Copy this code into your Arduino IDE and click on upload to manually generate these pulses:**
+** Copy the following code into your Arduino IDE then once again press the arrow to upload it to you Arduino. **
 
 ```cpp
 // 01: Raw PWM Servo Control
@@ -59,3 +61,4 @@ void loop() {
     delay(20); // Wait 20 milliseconds
   }
 }
+```
