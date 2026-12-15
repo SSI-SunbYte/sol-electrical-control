@@ -1,17 +1,15 @@
-# 02 Building the Circuit - Adding the Potentiometer & Controlling the Servo
+# 2: Controlling with Potentiometer
 
 Our solar array needs to track the sun smoothly, not just jump back and forth between two positions. To manually control the exact angle of our servo, we are going to add a **Potentiometer** (an analog dial). 
 
 A potentiometer is simply a resistor that can change its resistance when you turn the knob. By reading the voltage that makes it through, our Arduino can tell exactly how far the dial has been turned.
 
-## Wiring the Potentiometer
+## Building the ciruit
 
-Leave your servo wired exactly as it is (powered by the rails, signal to Pin 2). Now let's add the dial:
+Leave your servo wired exactly as it is (powered by the rails, signal to Pin 2), then add the poteniometer.
 
-1. Place the potentiometer - the white dial with three pins, the two pins in the front should go in F20 & F22, and the one pin in the back goes to D21![STEP 1](STP01.jpeg)
-2. Connect a wire from the hole of -sign rail, next to J20, to I20.![STEP 2](STP02.jpeg)
-3. Connect a wire from the hole of +sign rail, next to J22, to I22.![step 3](STP03.jpeg)
-4. Connect a wire from Analog pin 5,A5, to A21 on bradboard.![STEP 4](STP04.jpeg)
+Just like a thermistor a potentiometer is a potential divider. This means that 2 of its legs get connected to 5V and GND respectivly while the 3rd leg gets connected to pin A5 on the Arduino.  
+<img src="image-2.png" alt="alt text" width="60%" />
 
 ## Writing the Control Code
 
@@ -19,10 +17,10 @@ We need to read the dial (which gives us a number from 0 to 1023) and convert it
 
 To do this, we will use a handy Arduino math function called `map()`. It automatically scales a number from one range into another!
 
-**Copy this code and click upload. As you move the dial on the potentiometer, your servo should turn accordingly.**:
+**Copy the following code into your Arduino IDE then once again press the arrow to upload it to you Arduino. As you move the dial on the potentiometer, your servo should turn accordingly.**:
 
 ```cpp
-// 02: Potentiometer Servo Control
+// 2: Potentiometer Servo Control
 
 int servoPin = 2;
 // Define the analog pin for our dial
@@ -37,7 +35,6 @@ void loop() {
   int potValue = analogRead(potPin);
 
   // 2. Convert the dial reading into a pulse width!
-  // map(value, fromLow, fromHigh, toLow, toHigh)
   // We map the 0-1023 dial range to a 500-2500 microsecond pulse range.
   int pulseWidth = map(potValue, 0, 1023, 500,2500);
 
@@ -53,3 +50,4 @@ void loop() {
   delay(20); 
 }
 
+```

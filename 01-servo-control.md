@@ -1,4 +1,4 @@
-# 1 Controlling a Servo
+# 1: Controlling a Servo
 
 For the SunbYte mission we need to use servo motors to make sure our telescope pionts at the sun.
 
@@ -20,7 +20,7 @@ Servos expect a pulse of electricity every 20 milliseconds (ms). The *length* of
 - A pulse of **2500 microseconds** (2.5ms) tells it to go to the far end (180 degrees).
 - A pulse of **500 microseconds** (0.5ms) tells it to go to 0 degrees.
 
-** Copy the following code into your Arduino IDE then once again press the arrow to upload it to you Arduino. **
+**Copy the following code into your Arduino IDE then once again press the arrow to upload it to you Arduino.**
 
 ```cpp
 // 01: Raw PWM Servo Control
