@@ -1,4 +1,4 @@
-# 04 Challenges - Putting it all together!
+# 04 Challenges (Integrating the Thermistor)
 
 In a real spacecraft like SunbYte, subsystems don't operate in isolation. The thermal management system and the telescope positioning system have to communicate. 
 
