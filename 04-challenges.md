@@ -22,5 +22,8 @@ Motors draw a lot of power. If the spacecraft gets dangerously cold, we need to 
 * If the temperature is "safe" (above your target threshold), the servo sweeps normally.
 * If the temperature drops into the "freezing" zone, the servo immediately stops moving and holds its current position. (To test this, simply let go of the thermistor so it cools down to room temperature).
 
+## Challenge 4: Temperature Dial
+Can you make the angle the servo points to related to the temperature read by the thermistor to create a mini temperature dial?
+
 ---
 *Once you are completely done and have shown off your integrated system, please make sure to unplug your Arduino, neatly pack up all your components, and let an organizer know you've completed the workshop! Great job!*
